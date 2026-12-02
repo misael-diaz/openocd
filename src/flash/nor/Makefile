@@ -21,6 +21,9 @@ all: $(OBJS)
 $(NRF5_O): $(NRF5_C)
 	$(CC) $(CCOPT) -c $(NRF5_C) -o $(NRF5_O)
 
+$(TCL_O): $(TCL_C)
+	$(CC) $(CCOPT) -c $(TCL_C) -o $(TCL_O)
+
 $(CORE_O): $(CORE_C)
 	$(CC) $(CCOPT) -c $(CORE_C) -o $(CORE_O)
 
