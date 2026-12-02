@@ -16,10 +16,14 @@
 
 include make-inc
 
-all: $(OBJS) 
+all: $(OBJS) nor-mcus
 
 $(COMMON_O): $(COMMON_C)
 	$(CC) $(CCOPT) -c $(COMMON_C) -o $(COMMON_O)
 
+nor-mcus:
+	@$(MAKE) -C nor
+
 clean:
+	@$(MAKE) -C nor clean
 	rm -f $(OBJS)
