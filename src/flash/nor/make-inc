@@ -13,9 +13,12 @@
 # as published by the Free Software Foundation.
 #
 
+CORE_C = core.c
 NRF5_C = nrf5.c
 
+CORE_O = core.o
 NRF5_O = nrf5.o
 
 OBJS = \
+       $(CORE_O)\
        $(NRF5_O)
