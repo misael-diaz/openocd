@@ -14,9 +14,12 @@
 # as published by the Free Software Foundation.
 #
 
-all: flashing 
+all: flashing helping
 
 flashing:
 	@$(MAKE) -C flash 
+helping:
+	@$(MAKE) -C helper 
 clean:
 	@$(MAKE) -C flash clean
+	@$(MAKE) -C helper clean
