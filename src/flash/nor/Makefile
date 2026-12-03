@@ -24,6 +24,9 @@ $(NRF5_O): $(NRF5_C)
 $(TCL_O): $(TCL_C)
 	$(CC) $(CCOPT) -c $(TCL_C) -o $(TCL_O)
 
+$(VIRTUAL_O): $(VIRTUAL_C)
+	$(CC) $(CCOPT) -c $(VIRTUAL_C) -o $(VIRTUAL_O)
+
 $(CORE_O): $(CORE_C)
 	$(CC) $(CCOPT) -c $(CORE_C) -o $(CORE_O)
 

@@ -15,13 +15,16 @@
 
 TCL_C = tcl.c
 CORE_C = core.c
+VIRTUAL_C = virtual.c
 NRF5_C = nrf5.c
 
 TCL_O = tcl.o
 CORE_O = core.o
+VIRTUAL_O = virtual.o
 NRF5_O = nrf5.o
 
 OBJS = \
        $(TCL_O)\
        $(CORE_O)\
+       $(VIRTUAL_O)\
        $(NRF5_O)
