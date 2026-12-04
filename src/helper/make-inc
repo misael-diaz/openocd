@@ -14,8 +14,11 @@
 #
 
 BINARYBUFFER_C = binarybuffer.c
+REPLACEMENTS_C = replacements.c
 
 BINARYBUFFER_O = binarybuffer.o
+REPLACEMENTS_O = replacements.o
 
 OBJS = \
-       $(BINARYBUFFER_O)
+       $(BINARYBUFFER_O)\
+       $(REPLACEMENTS_O)
