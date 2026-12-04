@@ -15,15 +15,23 @@
 
 CC = arm-none-eabi-gcc
 INCLUDES = \
+	-I/usr/include\
 	-I$(PWD)/jimtcl/\
 	-I$(PWD)/src/flash/\
 	-I$(PWD)/src/helper/\
 	-I$(PWD)/src/
 DEFINES = \
+	  -DHAVE_NETINET_IN_H\
 	  -DHAVE_SYS_TYPES_H\
+	  -DHAVE_SYS_SOCKET_H\
+	  -DHAVE_SYS_SELECT_H\
+	  -DHAVE_SYS_PARAM_H\
+	  -DHAVE_UNISTD_H\
+	  -DHAVE_FCNTL_H\
 	  -DHAVE_INTTYPES_H\
 	  -DHAVE_STDINT_H\
 	  -DHAVE_STDBOOL_H\
+	  -DHAVE_POLL_H\
 	  -DHAVE_SYS_TIME_H\
 	  -DHAVE_GETTIMEOFDAY\
 	  -DHAVE_STRNDUP\

@@ -13,12 +13,15 @@
 # as published by the Free Software Foundation.
 #
 
+LOG_C = log.c
 BINARYBUFFER_C = binarybuffer.c
 REPLACEMENTS_C = replacements.c
 
+LOG_O = log.o
 BINARYBUFFER_O = binarybuffer.o
 REPLACEMENTS_O = replacements.o
 
 OBJS = \
+       $(LOG_O)\
        $(BINARYBUFFER_O)\
        $(REPLACEMENTS_O)

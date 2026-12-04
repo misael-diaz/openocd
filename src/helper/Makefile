@@ -18,6 +18,9 @@ include make-inc
 
 all: $(OBJS)
 
+$(LOG_O): $(LOG_C)
+	$(CC) $(CCOPT) -c $(LOG_C) -o $(LOG_O)
+
 $(BINARYBUFFER_O): $(BINARYBUFFER_C)
 	$(CC) $(CCOPT) -c $(BINARYBUFFER_C) -o $(BINARYBUFFER_O)
 
