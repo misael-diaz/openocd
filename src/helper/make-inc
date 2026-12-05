@@ -16,12 +16,15 @@
 LOG_C = log.c
 BINARYBUFFER_C = binarybuffer.c
 REPLACEMENTS_C = replacements.c
+CONFIGURATION_C = configuration.c
 
 LOG_O = log.o
 BINARYBUFFER_O = binarybuffer.o
 REPLACEMENTS_O = replacements.o
+CONFIGURATION_O = configuration.o
 
 OBJS = \
        $(LOG_O)\
        $(BINARYBUFFER_O)\
+       $(CONFIGURATION_O)\
        $(REPLACEMENTS_O)
