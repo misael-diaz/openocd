@@ -20,6 +20,7 @@ INCLUDES = \
 	-I$(PWD)/src/flash/\
 	-I$(PWD)/src/helper/\
 	-I$(PWD)/src/
+# TODO: provide proper definitions for BINDIR and PKGDATADIR, currently using stubs
 DEFINES = \
 	  -DHAVE_NETINET_IN_H\
 	  -DHAVE_SYS_TYPES_H\
@@ -37,8 +38,11 @@ DEFINES = \
 	  -DHAVE_STRNDUP\
 	  -DHAVE_STRNLEN\
 	  -DHAVE_STRINGS\
+	  -DHAVE_REALPATH\
 	  -DHAVE_NO_AUTOCONF\
 	  -DHAVE_USLEEP\
+	  -DBINDIR="\"BINDIR\""\
+	  -DPKGDATADIR="\"PKGDATADIR\""\
 	  -DUNUSEDLASTDEFINE
 CCOPT=\
       $(DEFINES)\

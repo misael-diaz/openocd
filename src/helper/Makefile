@@ -21,6 +21,12 @@ all: $(OBJS)
 $(LOG_O): $(LOG_C)
 	$(CC) $(CCOPT) -c $(LOG_C) -o $(LOG_O)
 
+$(FILEIO_O): $(FILEIO_C)
+	$(CC) $(CCOPT) -c $(FILEIO_C) -o $(FILEIO_O)
+
+$(OPTIONS_O): $(OPTIONS_C)
+	$(CC) $(CCOPT) -c $(OPTIONS_C) -o $(OPTIONS_O)
+
 $(BINARYBUFFER_O): $(BINARYBUFFER_C)
 	$(CC) $(CCOPT) -c $(BINARYBUFFER_C) -o $(BINARYBUFFER_O)
 

@@ -14,17 +14,23 @@
 #
 
 LOG_C = log.c
+FILEIO_C = fileio.c
+OPTIONS_C = options.c
 BINARYBUFFER_C = binarybuffer.c
 REPLACEMENTS_C = replacements.c
 CONFIGURATION_C = configuration.c
 
 LOG_O = log.o
+FILEIO_O = fileio.o
+OPTIONS_O = options.o
 BINARYBUFFER_O = binarybuffer.o
 REPLACEMENTS_O = replacements.o
 CONFIGURATION_O = configuration.o
 
 OBJS = \
        $(LOG_O)\
+       $(FILEIO_O)\
+       $(OPTIONS_O)\
        $(BINARYBUFFER_O)\
        $(CONFIGURATION_O)\
        $(REPLACEMENTS_O)
