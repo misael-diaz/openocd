@@ -19,6 +19,7 @@ OPTIONS_C = options.c
 BINARYBUFFER_C = binarybuffer.c
 REPLACEMENTS_C = replacements.c
 CONFIGURATION_C = configuration.c
+TIME_SUPPORT_COMMON_C = time_support_common.c
 
 LOG_O = log.o
 FILEIO_O = fileio.o
@@ -26,6 +27,7 @@ OPTIONS_O = options.o
 BINARYBUFFER_O = binarybuffer.o
 REPLACEMENTS_O = replacements.o
 CONFIGURATION_O = configuration.o
+TIME_SUPPORT_COMMON_O = time_support_common.o
 
 OBJS = \
        $(LOG_O)\
@@ -33,4 +35,5 @@ OBJS = \
        $(OPTIONS_O)\
        $(BINARYBUFFER_O)\
        $(CONFIGURATION_O)\
+       $(TIME_SUPPORT_COMMON_O)\
        $(REPLACEMENTS_O)
