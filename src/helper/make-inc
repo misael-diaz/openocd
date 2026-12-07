@@ -20,6 +20,7 @@ BINARYBUFFER_C = binarybuffer.c
 REPLACEMENTS_C = replacements.c
 CONFIGURATION_C = configuration.c
 TIME_SUPPORT_COMMON_C = time_support_common.c
+TIME_SUPPORT_C = time_support.c
 
 LOG_O = log.o
 FILEIO_O = fileio.o
@@ -28,6 +29,7 @@ BINARYBUFFER_O = binarybuffer.o
 REPLACEMENTS_O = replacements.o
 CONFIGURATION_O = configuration.o
 TIME_SUPPORT_COMMON_O = time_support_common.o
+TIME_SUPPORT_O = time_support.o
 
 OBJS = \
        $(LOG_O)\
@@ -36,4 +38,5 @@ OBJS = \
        $(BINARYBUFFER_O)\
        $(CONFIGURATION_O)\
        $(TIME_SUPPORT_COMMON_O)\
+       $(TIME_SUPPORT_O)\
        $(REPLACEMENTS_O)
