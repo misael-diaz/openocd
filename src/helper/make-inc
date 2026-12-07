@@ -14,6 +14,7 @@
 #
 
 LOG_C = log.c
+UTIL_C = util.c
 FILEIO_C = fileio.c
 OPTIONS_C = options.c
 BINARYBUFFER_C = binarybuffer.c
@@ -23,6 +24,7 @@ TIME_SUPPORT_COMMON_C = time_support_common.c
 TIME_SUPPORT_C = time_support.c
 
 LOG_O = log.o
+UTIL_O = util.o
 FILEIO_O = fileio.o
 OPTIONS_O = options.o
 BINARYBUFFER_O = binarybuffer.o
@@ -33,6 +35,7 @@ TIME_SUPPORT_O = time_support.o
 
 OBJS = \
        $(LOG_O)\
+       $(UTIL_O)\
        $(FILEIO_O)\
        $(OPTIONS_O)\
        $(BINARYBUFFER_O)\

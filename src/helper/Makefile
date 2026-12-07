@@ -21,6 +21,9 @@ all: $(OBJS)
 $(LOG_O): $(LOG_C)
 	$(CC) $(CCOPT) -c $(LOG_C) -o $(LOG_O)
 
+$(UTIL_O): $(UTIL_C)
+	$(CC) $(CCOPT) -c $(UTIL_C) -o $(UTIL_O)
+
 $(FILEIO_O): $(FILEIO_C)
 	$(CC) $(CCOPT) -c $(FILEIO_C) -o $(FILEIO_O)
 
