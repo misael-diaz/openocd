@@ -15,6 +15,7 @@
 
 LOG_C = log.c
 UTIL_C = util.c
+JEP106_C = jep106.c
 FILEIO_C = fileio.c
 JIM_NVP_C = jim-nvp.c
 OPTIONS_C = options.c
@@ -26,6 +27,7 @@ TIME_SUPPORT_C = time_support.c
 
 LOG_O = log.o
 UTIL_O = util.o
+JEP106_O = jep106.o
 FILEIO_O = fileio.o
 JIM_NVP_O = jim-nvp.o
 OPTIONS_O = options.o
@@ -38,6 +40,7 @@ TIME_SUPPORT_O = time_support.o
 OBJS = \
        $(LOG_O)\
        $(UTIL_O)\
+       $(JEP106_O)\
        $(FILEIO_O)\
        $(JIM_NVP_O)\
        $(OPTIONS_O)\

@@ -24,6 +24,9 @@ $(LOG_O): $(LOG_C)
 $(UTIL_O): $(UTIL_C)
 	$(CC) $(CCOPT) -c $(UTIL_C) -o $(UTIL_O)
 
+$(JEP106_O): $(JEP106_C)
+	$(CC) $(CCOPT) -c $(JEP106_C) -o $(JEP106_O)
+
 $(JIM_NVP_O): $(JIM_NVP_C)
 	$(CC) $(CCOPT) -c $(JIM_NVP_C) -o $(JIM_NVP_O)
 
