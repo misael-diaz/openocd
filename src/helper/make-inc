@@ -16,6 +16,7 @@
 LOG_C = log.c
 UTIL_C = util.c
 FILEIO_C = fileio.c
+JIM_NVP_C = jim-nvp.c
 OPTIONS_C = options.c
 BINARYBUFFER_C = binarybuffer.c
 REPLACEMENTS_C = replacements.c
@@ -26,6 +27,7 @@ TIME_SUPPORT_C = time_support.c
 LOG_O = log.o
 UTIL_O = util.o
 FILEIO_O = fileio.o
+JIM_NVP_O = jim-nvp.o
 OPTIONS_O = options.o
 BINARYBUFFER_O = binarybuffer.o
 REPLACEMENTS_O = replacements.o
@@ -37,6 +39,7 @@ OBJS = \
        $(LOG_O)\
        $(UTIL_O)\
        $(FILEIO_O)\
+       $(JIM_NVP_O)\
        $(OPTIONS_O)\
        $(BINARYBUFFER_O)\
        $(CONFIGURATION_O)\
