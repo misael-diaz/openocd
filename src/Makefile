@@ -14,7 +14,7 @@
 # as published by the Free Software Foundation.
 #
 
-all: flashing helping transporting
+all: flashing helping transporting jtaging
 
 flashing:
 	@$(MAKE) -C flash 
@@ -22,7 +22,10 @@ helping:
 	@$(MAKE) -C helper 
 transporting:
 	@$(MAKE) -C transport
+jtaging:
+	@$(MAKE) -C jtag
 clean:
 	@$(MAKE) -C flash clean
 	@$(MAKE) -C helper clean
 	@$(MAKE) -C transport clean
+	@$(MAKE) -C jtag clean
