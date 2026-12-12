@@ -1,3 +1,26 @@
+# OpenOCD-fork
+
+This is a fork of openocd for learning about flashing MCUs. That
+means that I am not working on adding new features to this project.
+This is my attempt of learning about embedded programming on my own
+by reading code.
+
+## Journal
+
+I am keeping a journal of my progress to remind myself of what I have
+achieved. This is important for me because I don't have the time to
+work on this every day and so the best way is to keep a journal
+of what my progress.
+
+### command registration
+[![Watch the Video](https://img.youtube.com/vi/uoesnb8HZo4/hqdefault.jpg)](https://youtu.be/uoesnb8HZo4)
+
+In that session I read mostly the `helper/command.c` and some of `jimtcl` code to
+understanding what's happens behind scenes during command registration. I stopped reading
+at `transport/transport.c` when I reached the transport selection code. I thought it
+would be a great idea to stop there because the code calls a function from a function
+pointer and so it's important to know what is the function being called.
+
 Welcome to OpenOCD!
 ===================
 
