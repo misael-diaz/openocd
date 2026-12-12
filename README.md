@@ -13,6 +13,7 @@ work on this every day and so the best way is to keep a journal
 of what my progress.
 
 ### command registration
+
 [![Watch the Video](https://img.youtube.com/vi/uoesnb8HZo4/hqdefault.jpg)](https://youtu.be/uoesnb8HZo4)
 
 In that session I read mostly the `helper/command.c` and some of `jimtcl` code to
