@@ -22,6 +22,18 @@ at `transport/transport.c` when I reached the transport selection code. I though
 would be a great idea to stop there because the code calls a function from a function
 pointer and so it's important to know what is the function being called.
 
+### TODO
+Look at the `tcl.c` code and also the `flash/startup.tcl` code to understand it. You
+should be able to follow the startup script and see the commands that are called and
+also look at the C code that implements it. In the end you may not need to read the
+entire project if you do this. Just study what you need to know to just flash the MCU.
+If it turns out that you need to look at code residing in `jtag` or other places well
+it is what it is. That's part of the job.
+
+The `target.c` has the implementation of `reset init` and so it would be wise to read
+it because the startup script calls that early on, well right after calling `init`
+command (which is probably defined in `openocd.c`).
+
 Welcome to OpenOCD!
 ===================
 
