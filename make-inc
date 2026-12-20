@@ -14,8 +14,10 @@
 #
 
 CC = arm-none-eabi-gcc
+CC = gcc
 INCLUDES = \
 	-I/usr/include\
+	-I/usr/include/libusb-1.0\
 	-I$(PWD)/jimtcl/\
 	-I$(PWD)/src/flash/\
 	-I$(PWD)/src/helper/\

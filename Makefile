@@ -19,9 +19,13 @@ include make-inc
 export CC
 export CCOPT
 
-all: source 
+#all: source experimental
+all: experimental
 
 source:
 	@$(MAKE) -C src 
+experimental:
+	@$(MAKE) -C expt
 clean:
 	@$(MAKE) -C src clean
+	@$(MAKE) -C expt clean
