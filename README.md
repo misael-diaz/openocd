@@ -34,6 +34,17 @@ The `target.c` has the implementation of `reset init` and so it would be wise to
 it because the startup script calls that early on, well right after calling `init`
 command (which is probably defined in `openocd.c`).
 
+## Development Journal
+
+Wanted to find out about the serial numbers of usb devices connected to my laptop
+and so I wrote some code based on the `src/jtag/drivers/cmsis-dap` code. It was
+to no avail because `libusb` would not say what the error was other than permissions
+error when running the code as a regular user. Nevertheless, the exercise allowed
+me to take a closer look at the code that checks the serial numbers of connected
+devices. Not getting what I was hoping is not as important, it should be possible
+to get those by checking the Linux Kernel docs. This entry is related to commit
+[96a592dc](https://github.com/misael-diaz/openocd/commit/96a592dc90bd56a2bac1e8d8838f1016088d11df).
+
 Welcome to OpenOCD!
 ===================
 
