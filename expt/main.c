@@ -141,7 +141,6 @@ static int cmsis_dap_swd_read(
 	return ERROR_OK;
 }
 
-
 static int cmsis_dap_swd_write(
 		uint8_t cmd,
 		uint32_t value
