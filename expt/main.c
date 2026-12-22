@@ -51,6 +51,8 @@ static uint32_t partity_u32(uint32_t x)
 	return (x & 1);
 }
 
+// NOTE: instead of counting on providing a valid register number `regnum' we check it
+// and that's why we have changed the signature of this function
 static int swd_command(
 	uint8_t * const cmd,
 	uint8_t is_read,
