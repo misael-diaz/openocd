@@ -10,6 +10,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+// NOTE use these defines in place of booleans
+#define SWD_ISREADONLY 1
+#define SWD_ISAP 1
+
 #define SWD_MODE_ENABLED 1
 
 enum error {
