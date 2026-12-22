@@ -16,7 +16,12 @@
 
 include make-inc
 
-all: $(MAIN_BIN)
+all: targets jtags $(MAIN_BIN)
+
+jtags:
+	@$(MAKE) -C jtag
+targets:
+	@$(MAKE) -C target
 
 $(MAIN_BIN): $(OBJS)
 	$(CC) $(CCOPT) -L/usr/lib/x86_64-linux-gnu $(OBJS) -o $(MAIN_BIN) -lusb-1.0
@@ -25,4 +30,6 @@ $(MAIN_O): $(MAIN_C)
 	$(CC) $(CCOPT) -c $(MAIN_C) -o $(MAIN_O)
 
 clean:
+	@$(MAKE) -C jtag clean
+	@$(MAKE) -C target clean
 	rm -f $(OBJS) $(MAIN_BIN)

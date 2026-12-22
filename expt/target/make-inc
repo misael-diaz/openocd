@@ -1,0 +1,21 @@
+#
+# openocd-fork				November 21, 2026
+#
+# source: make-inc
+# author: @misael-diaz
+#
+# Synopsis:
+# Defines the include file for building the program with GNU make.
+#
+# Copyright (c) 2026 Misael Díaz-Maldonado
+#
+# This file is released under the GNU General Public License version 2 only
+# as published by the Free Software Foundation.
+#
+
+CORTEX_M_C = cortex_m.c
+
+CORTEX_M_O = cortex_m.o
+
+OBJS = \
+       $(CORTEX_M_O)
