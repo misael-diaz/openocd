@@ -6,6 +6,7 @@
 #include <libusb-1.0/libusb.h>
 */
 #include <stdio.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -15,6 +16,64 @@ enum error {
 	ERROR_OK = 0,
 	ERROR_FAIL
 };
+
+enum swd_command_shift {
+	SWD_SHF_START = 0,
+	SWD_SHF_AP,
+	SWD_SHF_RDONLY,
+	SWD_SHF_A32,
+	SWD_SHF_PARITY,
+	SWD_SHF_STOP,
+	SWD_SHF_PARK
+};
+
+enum swd_command_bits {
+	SWD_CMD_START = (1 << SWD_SHF_START),
+	SWD_CMD_AP = (1 << SWD_SHF_AP),
+	SWD_CMD_RDONLY = (1 << SWD_SHF_RDONLY),
+	SWD_CMD_A32 = (1 << SWD_SHF_A32),
+	SWD_CMD_PARITY = (1 << SWD_SHF_PARITY),
+	SWD_CMD_STOP = (1 << SWD_SHF_STOP),
+	SWD_CMD_PARK = (1 << SWD_SHF_PARK)
+};
+
+static uint32_t partity_u32(uint32_t x)
+{
+	x ^= x >> 16;
+	x ^= x >> 8;
+	x ^= x >> 4;
+	x ^= x >> 2;
+	x ^= x >> 1;
+	return (x & 1);
+}
+
+static int swd_command(
+	uint8_t * const cmd,
+	uint8_t is_read,
+	uint8_t is_ap,
+	uint8_t regnum
+) {
+	if (0xc < regnum) {
+		fprintf(stderr, "%s", "swd_command: invalid register number\n");
+		return ERROR_FAIL;
+	}
+
+	*cmd = ((regnum & 0xc) << 1);
+
+	if (is_ap) {
+		*cmd |= SWD_CMD_AP;
+	}
+
+	if (is_read) {
+		*cmd |= SWD_CMD_RDONLY;
+	}
+
+	if (partity_u32(*cmd)) {
+		*cmd |= SWD_CMD_PARITY;
+	}
+
+	return ERROR_OK;
+}
 
 // TODO: consider putting all the globals in the context data structure
 // NOTE: We don't need a `struct command_context' because we don't use tcl scripts, so here  we put whatever we need. For now our context has the SWD driver so that we won't need to use a global adapter driver, which is something that openocd developers also want to avoid.
@@ -26,8 +85,8 @@ struct context {
 // TODO: add the init, read, and write SWD operations (implemented in drivers/cmsis-dap.c)
 struct swd_driver {
 	int (*init)(struct context * const ctx);
-	int (*read)(void);
-	int (*write)(void);
+	int (*read)(uint8_t cmd, uint32_t * const value);
+	int (*write)(uint8_t cmd, uint32_t value);
 };
 
 // TODO register transport
@@ -47,6 +106,52 @@ struct adapter_driver {
 static int cmsis_dap_swd_init(struct context * const ctx)
 {
 	ctx->swd_mode = SWD_MODE_ENABLED;
+	return ERROR_OK;
+}
+
+// TODO: add cmsis_dap_swd_queue_cmd code
+static int cmsis_dap_swd_queue_cmd(void)
+{
+	return ERROR_FAIL;
+}
+
+// NOTE: ap_delay_clk is not referenced in the original implementation and so we omit it from the argument list
+static int cmsis_dap_swd_read(
+		uint8_t cmd,
+		uint32_t * const value
+) {
+	int rc = ERROR_OK;
+	if (SWD_CMD_RDONLY != (cmd & SWD_CMD_RDONLY)) {
+		fprintf(stderr, "%s", "cmsis_dap_swd_read: invalid command bits\n");
+		return ERROR_FAIL;
+	}
+
+	rc = cmsis_dap_swd_queue_cmd();
+	if (ERROR_OK != rc) {
+		fprintf(stderr, "%s", "cmsis_dap_swd_read: failed to queue swd command\n");
+		return rc;
+	}
+
+	return ERROR_OK;
+}
+
+
+static int cmsis_dap_swd_write(
+		uint8_t cmd,
+		uint32_t value
+) {
+	int rc = ERROR_OK;
+	if (SWD_CMD_RDONLY == (cmd & SWD_CMD_RDONLY)) {
+		fprintf(stderr, "%s", "cmsis_dap_swd_write: invalid command bits\n");
+		return ERROR_FAIL;
+	}
+
+	rc = cmsis_dap_swd_queue_cmd();
+	if (ERROR_OK != rc) {
+		fprintf(stderr, "%s", "cmsis_dap_swd_write: failed to queue swd command\n");
+		return rc;
+	}
+
 	return ERROR_OK;
 }
 
@@ -223,9 +328,10 @@ int handle_adapter_driver_command(
 int main(void)
 {
 	int rc = ERROR_OK;
-	struct swd_driver swd = {
-	};
+	struct swd_driver swd = {};
 	swd.init = cmsis_dap_swd_init;
+	swd.read = cmsis_dap_swd_read;
+	swd.write = cmsis_dap_swd_write;
 	struct context ctx = {};
 	ctx.swd = &swd;
 	rc = transport_register(&swd_transport);
