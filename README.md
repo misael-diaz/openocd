@@ -45,6 +45,23 @@ devices. Not getting what I was hoping is not as important, it should be possibl
 to get those by checking the Linux Kernel docs. This entry is related to commit
 [96a592dc](https://github.com/misael-diaz/openocd/commit/96a592dc90bd56a2bac1e8d8838f1016088d11df).
 
+Have decided that the best way to learn is to work on the development of a minimalistic
+build of openocd. At the present moment I am adding the code for registering `cmsis-dap`
+as  an adapter driver, the equivalent of issuing the command `adapter driver cmsis-dap`
+in pure C. Why pure C? Well, even though I have enjoyed reading `jimtcl` source code
+and see the benefits of using a tiny `tcl` implementation for embedded systems I might
+as well try to do the same with C. In the end, the `tcl` code is calling C functions
+behind the scenes and so I am free to use those functions to write my own code.
+Since my purpose is to flash the MCU, I don't need the server part of openocd, just
+the initial code that flashes the MCU and so only a small part of the project is
+rea$lly needed to achieve my goal. The code that I have added registers the cmsis-dap
+swd transport. The added code uses common data structures,
+such as arrays and linked-lists, and bitwise operations. I made minor changes to the
+code because I don't need a command-context but passing it along can help remove the
+use of global variables (which is something that the openocd developers express in
+some places). The last piece of work can be seen in commit
+[1c5147d1](https://github.com/misael-diaz/openocd/commit/1c5147d1c94d70a75719544f758ec41b02c5bcc3).
+
 Welcome to OpenOCD!
 ===================
 
