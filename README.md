@@ -37,6 +37,7 @@ command (which is probably defined in `openocd.c`).
 ### adapter driver cmsis-dap
 
 Going over my minimalistic implementation of the openocd command `adapter driver cmsis-dap` which selects `cmsis-dap` as the adapter driver:
+
 [![Watch the Video](https://img.youtube.com/vi/DtmQ7fzMHwI/hqdefault.jpg)](https://youtu.be/DtmQ7fzMHwI)
 
 ## Development Journal
