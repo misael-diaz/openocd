@@ -41,13 +41,11 @@ enum swd_command_bits {
 	SWD_CMD_PARK = (1 << SWD_SHF_PARK)
 };
 
-static uint32_t partity_u32(uint32_t x)
+static uint8_t parity_check(uint8_t x)
 {
-	x ^= x >> 16;
-	x ^= x >> 8;
-	x ^= x >> 4;
-	x ^= x >> 2;
-	x ^= x >> 1;
+	x ^= (x >> 4);
+	x ^= (x >> 2);
+	x ^= (x >> 1);
 	return (x & 1);
 }
 
@@ -74,7 +72,7 @@ static int swd_command(
 		*cmd |= SWD_CMD_RDONLY;
 	}
 
-	if (partity_u32(*cmd)) {
+	if (parity_check(*cmd)) {
 		*cmd |= SWD_CMD_PARITY;
 	}
 
