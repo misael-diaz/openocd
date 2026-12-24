@@ -27,7 +27,7 @@ $(MAIN_BIN): $(OBJS)
 	$(CC) $(CCOPT) -L/usr/lib/x86_64-linux-gnu $(OBJS) -o $(MAIN_BIN) -lusb-1.0
 
 $(MAIN_O): $(MAIN_C)
-	$(CC) $(CCOPT) -c $(MAIN_C) -o $(MAIN_O)
+	$(CC) $(CCOPT) -c -g $(MAIN_C) -o $(MAIN_O)
 
 clean:
 	@$(MAKE) -C jtag clean
