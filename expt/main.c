@@ -7,6 +7,7 @@
 */
 #include <stdio.h>
 #include <stdint.h>
+#include <stdbool.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -15,6 +16,12 @@
 #define SWD_ISAP 1
 
 #define SWD_MODE_ENABLED 1
+
+#define CHIP "nrf52"
+#define TAPNAME "cpu"
+#define DOTTED_NAME (CHIP "." TAPNAME)
+#define WORKAREA_SIZE 0x4000
+#define CPU_TAP_ID 0x2ba01477
 
 enum error {
 	ERROR_OK = 0,
@@ -105,6 +112,15 @@ struct transport {
 struct adapter_driver {
 	char const * const name;
 	char const * const * const transports;
+};
+
+struct jtag_tap {
+	char const * const chip;
+	char const * const tapname;
+	char const * const dotted_name;
+	uint32_t const * const expected_ids;
+	int const expected_ids_cnt;
+	bool enabled;
 };
 
 static int cmsis_dap_swd_init(struct context * const ctx)
@@ -328,20 +344,69 @@ int handle_adapter_driver_command(
 	return ERROR_FAIL;
 }
 
+int jtag_tap_init(
+	struct jtag_tap * const tap
+) {
+	char const * const msg = "Creating New Tap, Chip: %s, Tap: %s, Dotted: %s\n";
+	fprintf(stdout, msg, tap->chip, tap->tapname, tap->dotted_name);
+	// TODO add the code needed for SWD transport
+	tap->enabled = true;
+	return ERROR_OK;
+}
+
 int main(void)
 {
 	int rc = ERROR_OK;
+	char const * const chip = CHIP;
+	char const * const tapname = TAPNAME;
+	char const * const dotted_name = DOTTED_NAME;
+	uint32_t const expected_ids[] = {
+		CPU_TAP_ID
+	};
+	int const sz_workarea = WORKAREA_SIZE;
+	int const cpu_tap_id = CPU_TAP_ID;
 	struct swd_driver swd = {};
 	swd.init = cmsis_dap_swd_init;
 	swd.read = cmsis_dap_swd_read;
 	swd.write = cmsis_dap_swd_write;
 	struct context ctx = {};
 	ctx.swd = &swd;
+	struct jtag_tap tap = {
+		.chip = chip,
+		.tapname = tapname,
+		.dotted_name = dotted_name,
+		.expected_ids = expected_ids,
+		.expected_ids_cnt = 1,
+		.enabled = false
+	};
 	rc = transport_register(&swd_transport);
 	if (ERROR_OK != rc) {
 		exit(EXIT_FAILURE);
 	}
 	// openocd-command: adapter driver cmsis-dap
 	rc = handle_adapter_driver_command(&ctx, "cmsis-dap");
+	if (ERROR_OK != rc) {
+		exit(EXIT_FAILURE);
+	}
+
+	// swd newdap chipname tag
+	rc = jtag_tap_init(&tap);
+	if (ERROR_OK != rc) {
+		exit(EXIT_FAILURE);
+	}
 	return 0;
 }
+
+// NOTES
+// swd newdap command call stack:
+//
+// 	jim_jtag_newtap -> jim_newtap_cmd -> jtag_tap_init
+//
+// the functions preceeding jtag_tap_init mostly populate the
+// `struct jtag_tap` fields dynamically, meaning that they perform
+// memory allocations and duplicate strings. We don't need to do that
+// because we are compiling the source and we already know what those
+// values are. By doing this we have dropped the need for tcl interpreter
+// and for doing those memory allocations. Better yet we are referencing
+// readonly data so that we cannot change it by mistake later down the
+// road.
