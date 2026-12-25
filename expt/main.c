@@ -11,6 +11,18 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define CSW_AHB_HPROT1 (1UL << 25)
+#define CSW_AHB_MASTER_DEBUG (1UL << 29)
+#define CSW_DBGSWENABLE (1UL << 31)
+#define CSW_AHB_DEFAULT (		\
+	(CSW_AHB_HPROT1) | 		\
+	(CSW_AHB_MASTER_DEBUG) | 	\
+	(CSW_DBGSWENABLE) 		\
+)
+
+#define DP_APSEL_INVALID 0xf00
+#define MEM_AP_REG_CFG_INVALID 0xfffffff8
+
 // NOTE use these defines in place of booleans
 #define SWD_ISREADONLY 1
 #define SWD_ISAP 1
@@ -19,7 +31,8 @@
 
 #define CHIP "nrf52"
 #define TAPNAME "cpu"
-#define DOTTED_NAME (CHIP "." TAPNAME)
+#define TAP_DOTTED_NAME (CHIP "." TAPNAME)
+#define DAP_DOTTED_NAME (CHIP ".dap")
 #define WORKAREA_SIZE 0x4000
 #define CPU_TAP_ID 0x2ba01477
 
@@ -121,6 +134,46 @@ struct jtag_tap {
 	uint32_t const * const expected_ids;
 	int const expected_ids_cnt;
 	bool enabled;
+};
+
+struct list_head {
+        struct list_head *next, *prev;
+};
+
+struct adiv5_ap {
+	struct adiv5_dap *dap;
+	uint64_t apsel; // an_num->apsel
+	uint32_t csw_default;
+	uint32_t memaccess_tck;
+	uint32_t tar_autoincr_block;
+	uint32_t cfg_reg;
+	uint32_t refcount;
+	bool config_ap_never_release;
+};
+
+// TODO: probably requires other fields that have excluded from the original opencod `struct adiv5_dap` definition and so you must investigate further and add them as needed
+struct adiv5_dap {
+	struct dap_ops const *ops;
+	struct jtag_tap *tap;
+	uint32_t *last_read;
+	struct list_head cmd_journal;
+	struct list_head cmd_pool;
+	struct adiv5_ap ap;
+	size_t cmd_pool_size;
+	uint64_t select;
+	uint32_t adi_version;
+	uint32_t multidrop_targetsel;
+	uint8_t ack;
+	bool do_reconnect;
+	bool const multidrop_dp_id_valid;
+	bool const multidrop_instance_id_valid;
+};
+
+struct arm_dap_object {
+        char const * const name;
+        const struct swd_driver const * const swd;
+        struct list_head lh;
+        struct adiv5_dap dap;
 };
 
 static int cmsis_dap_swd_init(struct context * const ctx)
@@ -359,7 +412,7 @@ int main(void)
 	int rc = ERROR_OK;
 	char const * const chip = CHIP;
 	char const * const tapname = TAPNAME;
-	char const * const dotted_name = DOTTED_NAME;
+	char const * const dotted_name = TAP_DOTTED_NAME;
 	uint32_t const expected_ids[] = {
 		CPU_TAP_ID
 	};
@@ -379,6 +432,16 @@ int main(void)
 		.expected_ids_cnt = 1,
 		.enabled = false
 	};
+
+	// only the -chain-position is provided in the command-line so we know that we don't have multidrop DAP
+	struct arm_dap_object arm = {
+		.name = DAP_DOTTED_NAME,
+		.swd = &swd,
+		.dap = {
+			.multidrop_dp_id_valid = false,
+			.multidrop_instance_id_valid = false
+		}
+	};
 	rc = transport_register(&swd_transport);
 	if (ERROR_OK != rc) {
 		exit(EXIT_FAILURE);
@@ -394,6 +457,29 @@ int main(void)
 	if (ERROR_OK != rc) {
 		exit(EXIT_FAILURE);
 	}
+
+	// dap create dapname -chain-position chipname
+	// dap_instance_init() NOTE: for now we don't use an array of APs
+	arm.dap.ap.dap = &arm.dap;
+	arm.dap.ap.apsel = DP_APSEL_INVALID;
+	arm.dap.ap.memaccess_tck = 0xff;
+	arm.dap.ap.tar_autoincr_block = (1 << 10);
+	arm.dap.ap.csw_default = CSW_AHB_DEFAULT;
+	arm.dap.ap.cfg_reg = MEM_AP_REG_CFG_INVALID;
+	arm.dap.ap.refcount = 0;
+	arm.dap.ap.config_ap_never_release = false;
+	arm.dap.cmd_journal.prev = &arm.dap.cmd_journal;
+	arm.dap.cmd_journal.next = &arm.dap.cmd_journal;
+	arm.dap.cmd_pool.prev = &arm.dap.cmd_pool;
+	arm.dap.cmd_pool.next = &arm.dap.cmd_pool;
+
+	// dap_configure() would get a reference to our tap
+	arm.dap.tap = &tap;
+	// dap_check_config() would check the number of non-multidrop DAPs but we only have one DAP so we don't need to replicate the code here
+	// IMPORTANT:
+	// DAP instances have commands associated to them and so we must bear that in mind in case we see any of those being called in a tcl script or C code. The name of the command is the DAP dotted-name CHIPNAME.DAP
+
+	// TODO: link the DAP to the all_daps linked-list even if we know that we will only have one element in that list
 	return 0;
 }
 
@@ -410,3 +496,11 @@ int main(void)
 // and for doing those memory allocations. Better yet we are referencing
 // readonly data so that we cannot change it by mistake later down the
 // road.
+
+// DAP
+// TODO read code, call stack: jim_dap_create -> dap_create
+// NOTE
+// the dap_create function relies heavily on jimtcl code to
+// parse the command-line arguments
+//
+// noticed that dap_configure() will execute the CFG_CHAIN_POSITION codeblock because we are passing the -chain-position cli argument and so that's what you need to read in more detail. In the end all that code all that it does is get a reference of the `struct jtag_tap` that we have just created into the `dap` field  of type `struct adiv5_dap` of the `struct arm_dap_object` structure.
