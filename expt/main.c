@@ -234,7 +234,6 @@ static int cmsis_dap_swd_write(
 
 static char const * const cmsis_dap_transports[] = {
 	"swd",
-	"jtag",
 	NULL
 };
 
