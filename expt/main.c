@@ -490,7 +490,7 @@ int main(void)
 	arm.lh.prev = &daps;
 	arm.lh.next = &daps;
 
-	// runtime endian test LE inspired by quake2
+	// runtime endian test inspired by quake2
 	union {
 		uint16_t data;
 		struct {
@@ -501,11 +501,11 @@ int main(void)
 		.data = 7
 	};
 
-	if (7 == le_test.lo && 0 == le_test.hi) {
-		fprintf(stdout, "%s", "LE\n");
+	if ((7 == le_test.lo) && (0 == le_test.hi)) {
+		fprintf(stdout, "%s", "LE\n"); // Little Endian
 	}
 	else {
-		fprintf(stdout, "%s", "BE\n");
+		fprintf(stdout, "%s", "BE\n"); // Big Endian
 	}
 	return 0;
 }
