@@ -113,7 +113,7 @@ struct swd_driver {
 	int (*write)(uint8_t cmd, uint32_t value);
 };
 
-// TODO register transport
+// TODO register transport, to read the openocd code again might be missing something
 struct transport {
 	struct transport *next;
 	char const * const name;
@@ -362,7 +362,6 @@ static int transport_select(
 	return ERROR_FAIL;
 }
 
-// TODO: select SWD transport
 static int allow_transports(
 	struct context * const ctx,
 	char const * const * const transports
@@ -484,7 +483,6 @@ int main(void)
 	// IMPORTANT:
 	// DAP instances have commands associated to them and so we must bear that in mind in case we see any of those being called in a tcl script or C code. The name of the command is the DAP dotted-name CHIPNAME.DAP
 
-	// TODO: link the DAP to the daps linked-list even if we know that we will only have one element in that list
 	daps.next = &arm.lh;
 	daps.prev = &arm.lh;
 	arm.lh.prev = &daps;
@@ -525,7 +523,6 @@ int main(void)
 // road.
 
 // DAP
-// TODO read code, call stack: jim_dap_create -> dap_create
 // NOTE
 // the dap_create function relies heavily on jimtcl code to
 // parse the command-line arguments
