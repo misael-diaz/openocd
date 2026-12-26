@@ -170,10 +170,15 @@ struct adiv5_dap {
 };
 
 struct arm_dap_object {
+        struct list_head lh;
         char const * const name;
         const struct swd_driver const * const swd;
-        struct list_head lh;
         struct adiv5_dap dap;
+};
+
+static struct list_head all_dap = {
+	.prev = &all_dap,
+	.next = &all_dap
 };
 
 static int cmsis_dap_swd_init(struct context * const ctx)
@@ -480,6 +485,28 @@ int main(void)
 	// DAP instances have commands associated to them and so we must bear that in mind in case we see any of those being called in a tcl script or C code. The name of the command is the DAP dotted-name CHIPNAME.DAP
 
 	// TODO: link the DAP to the all_daps linked-list even if we know that we will only have one element in that list
+	all_dap.next = &arm.lh;
+	all_dap.prev = &arm.lh;
+	arm.lh.prev = &all_dap;
+	arm.lh.next = &all_dap;
+
+	// runtime endian test LE inspired by quake2
+	union {
+		uint16_t data;
+		struct {
+			uint8_t lo;
+			uint8_t hi;
+		};
+	} const le_test = {
+		.data = 7
+	};
+
+	if (7 == le_test.lo && 0 == le_test.hi) {
+		fprintf(stdout, "%s", "LE\n");
+	}
+	else {
+		fprintf(stdout, "%s", "BE\n");
+	}
 	return 0;
 }
 
